@@ -1,5 +1,14 @@
 # CHANGELOG
 
+## 1.5.6
+
+- feat: add `legend` and `seriesOverrides` props to `<PieChart>` and `<DonutChart>` to merge custom options over the defaults
+- feat: add `centerTitle` prop to `<DonutChart>` to merge custom options over the centre value title
+
+## 1.5.5
+
+- fix: drop npm upgrade step from publish workflow (GitHub release only, republish retry — no library changes and no npm version)
+
 ## 1.5.4
 
 - chore: migrate npm publish workflow to OIDC trusted publishing (removes `NPM_TOKEN`, renames `npmpublish.yml` to `publish.yml`)

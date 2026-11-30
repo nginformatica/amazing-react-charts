@@ -13,6 +13,7 @@ import { CanvasRenderer } from 'echarts/renderers'
 import ReactEChartsCore from 'echarts-for-react/lib/core'
 import type { IPieProps } from '../pie-chart/PieChart'
 import type { PieChartFormatter, PieDataLabel } from '../types'
+import type { TitleComponentOption } from 'echarts/components'
 import {
     getDataView,
     getPercentage,
@@ -53,6 +54,8 @@ export interface IDonutProps extends IPieProps {
         length: number
         length2: number
     }
+    /** Merged over the centre value title, e.g. to follow a custom `center`. */
+    centerTitle?: TitleComponentOption
 }
 
 const DonutChart = (props: IDonutProps) => {
@@ -64,7 +67,10 @@ const DonutChart = (props: IDonutProps) => {
         colors,
         center,
         tooltip,
+        legend,
+        seriesOverrides,
         labelLine,
+        centerTitle,
         legendType,
         donutRadius,
         yComplement,
@@ -152,7 +158,8 @@ const DonutChart = (props: IDonutProps) => {
             },
             labelLine: labelLine || { length: 5, length2: 5 },
             itemStyle: { borderColor: neutral[50] },
-            emphasis: { scale: true, scaleSize: 2 }
+            emphasis: { scale: true, scaleSize: 2 },
+            ...seriesOverrides
         }
     ]
 
@@ -188,7 +195,8 @@ const DonutChart = (props: IDonutProps) => {
             textStyle: {
                 ...TITLE_STYLE,
                 fontSize: centerPieValueFontSize || 24
-            }
+            },
+            ...centerTitle
         },
         itemStyle: { borderColor: pieceBorderColor || neutral[50] },
         legend: {
@@ -197,7 +205,8 @@ const DonutChart = (props: IDonutProps) => {
             data: dataLegend,
             type: legendType || 'plain',
             selectedMode: selectedMode || false,
-            textStyle: { ...COMMON_STYLE }
+            textStyle: { ...COMMON_STYLE },
+            ...legend
         },
         tooltip: {
             trigger: 'item',
