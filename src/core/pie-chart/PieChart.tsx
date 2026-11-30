@@ -17,6 +17,8 @@ import type {
     PieChartFormatter,
     IDefaultChartProps
 } from '../types'
+import type { PieSeriesOption } from 'echarts/charts'
+import type { LegendComponentOption } from 'echarts/components'
 import {
     getDataView,
     getPercentage,
@@ -56,6 +58,10 @@ export interface IPieProps extends Omit<IDefaultChartProps, 'data'> {
     legendPosition?: 'inside' | 'outside'
     center?: [number, string] | [string, string] | string | number
     resultFormatType?: 'percent' | ((value: string | number) => string)
+    /** Merged over the default legend, e.g. `{ top: undefined, bottom: 0 }`. */
+    legend?: LegendComponentOption
+    /** Merged over the pie series, e.g. `{ minShowLabelAngle: 12 }`. */
+    seriesOverrides?: PieSeriesOption
 }
 
 const PieChart = (props: IPieProps) => {
@@ -67,6 +73,8 @@ const PieChart = (props: IPieProps) => {
         center,
         radius,
         colors,
+        legend,
+        seriesOverrides,
         legendType,
         noAnimation,
         tooltipTitle,
@@ -153,7 +161,8 @@ const PieChart = (props: IPieProps) => {
                 borderWidth: 1,
                 borderColor: pieceBorderColor || neutral[50]
             },
-            emphasis: { scale: true, scaleSize: 3 }
+            emphasis: { scale: true, scaleSize: 3 },
+            ...seriesOverrides
         }
     ]
 
@@ -191,7 +200,8 @@ const PieChart = (props: IPieProps) => {
             itemGap: 24,
             data: dataLegend,
             type: legendType || 'plain',
-            textStyle: { ...COMMON_STYLE }
+            textStyle: { ...COMMON_STYLE },
+            ...legend
         },
         tooltip: {
             trigger: 'item',
